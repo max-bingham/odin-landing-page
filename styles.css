@@ -1,0 +1,81 @@
+* {
+    outline: 1px solid red;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* We'll start with some generic styling to apply to the whole body */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  /* background-color: rgb(39, 0, 102); */
+  margin: 0;
+  /* By default this was min-height, but I modified it for my own reasons */
+  height: 100vh;
+  /* Break the body into three sections: header, body and footer 
+  and I'll space them vertically by making the body a flex box */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Pad all the boxes for aesthetics */
+.header,
+.content > * {
+    padding-inline: 20%;
+}
+
+/* Keep the header in view and unstretched */
+.header{
+    flex-shrink: 0;
+    /* we're going to want to make these containers flexible regardless */
+    display: flex;
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* We'll clean up the list of links with styling */
+.header-links {
+    display: flex;
+    align-items: center;
+}
+
+.header-links ul {
+    list-style-type: none;
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    padding-inline-start: 0;
+    align-items: center;
+}
+
+/* that includes styling the links themselves */
+.header-links a {
+    text-decoration: none;
+    color: green;
+    font-size: 16px;
+}
+
+/* Here we'll start putting colour on the page, and pad the text */
+.header,
+.subheader,
+.footer {
+    background-color: rgb(39, 0, 102);
+    color: white;
+}
+
+.info,
+.sign-up {
+    background-color: white;
+}
+
+.quote {
+    background-color: rgba(39, 0, 102, 0.336);
+}
