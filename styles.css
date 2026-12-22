@@ -1,5 +1,5 @@
 * {
-    outline: 1px solid red;
+    /* outline: 1px solid red; */
     margin: 0;
     box-sizing: border-box;
 }
@@ -20,8 +20,15 @@ body {
 
 /* Pad all the boxes for aesthetics */
 .header,
+.footer,
 .content > * {
-    padding-inline: 20%;
+    padding-inline: 15%;
+    padding-block: 20px;
+}
+
+/* Center the footer text because we need to */
+.footer {
+    text-align: center;
 }
 
 /* Keep the header in view and unstretched */
@@ -59,7 +66,7 @@ body {
 /* that includes styling the links themselves */
 .header-links a {
     text-decoration: none;
-    color: green;
+    color: white;
     font-size: 16px;
 }
 
@@ -67,7 +74,7 @@ body {
 .header,
 .subheader,
 .footer {
-    background-color: rgb(39, 0, 102);
+    background-color: rgb(25, 0, 66);
     color: white;
 }
 
@@ -77,5 +84,5 @@ body {
 }
 
 .quote {
-    background-color: rgba(39, 0, 102, 0.336);
+    background-color: rgba(25, 0, 66, 0.192);
 }
