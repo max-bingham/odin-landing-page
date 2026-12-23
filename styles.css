@@ -7,9 +7,6 @@
 /* We'll start with some generic styling to apply to the whole body */
 body {
   font-family: Arial, Helvetica, sans-serif;
-  /* background-color: rgb(39, 0, 102); */
-  margin: 0;
-  /* By default this was min-height, but I modified it for my own reasons */
   height: 100vh;
   /* Break the body into three sections: header, body and footer 
   and I'll space them vertically by making the body a flex box */
@@ -18,15 +15,13 @@ body {
   justify-content: space-between;
 }
 
-/* Pad all the boxes for aesthetics */
 .header,
 .footer,
 .content > * {
     padding-inline: 15%;
-    padding-block: 20px;
+    padding-block: 40px;
 }
 
-/* Center the footer text because we need to */
 .footer {
     text-align: center;
 }
@@ -34,11 +29,9 @@ body {
 /* Keep the header in view and unstretched */
 .header{
     flex-shrink: 0;
-    /* we're going to want to make these containers flexible regardless */
     display: flex;
     position: sticky;
     top: 0;
-    display: flex;
     justify-content: space-between;
 }
 
@@ -47,15 +40,19 @@ body {
     padding-inline: 8px;
 }
 
-/* A declaration to resize the header logo text */
 .logo h1 {
     font-size: 24px;
 }
 
 .content {
+    display: flex;
+    flex-direction: column;
+    height: 1500px;
+    flex-shrink: 0;
+}
+
+.content > * {
     flex: 1;
-    overflow-y: auto;
-    min-height: 0;
 }
 
 /* We'll clean up the list of links with styling */
@@ -66,7 +63,6 @@ body {
 
 .header-links ul {
     list-style-type: none;
-    margin: 0;
     display: flex;
     gap: 24px;
     padding-inline-start: 0;
@@ -99,17 +95,24 @@ Firstly we'll organise the .subheader-content and .subheader-image containers */
     display: flex;
     justify-content: space-between;
     gap: 16px;
+    align-items: center;
 }
 
 /* Give attribute flex: 1; to the content and image so they take up equal space */
 .subheader-content,
 .subheader-image {
     flex: 1;
+    height: 75%;
+}
+
+.subheader-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 /* Trying to pad out all the children and subchildren of the content and image boxes */
-.subheader-content > *,
-.subheader-image > * {
+.subheader-content > * {
     padding: 8px;
 }
 
@@ -122,14 +125,12 @@ directly below we're enlarging the font-size of the h2 element */
 }
 
 /* Now style up the buttons for aesthetics */
-.subheader-content button {
+button {
     border-radius: 8px;
     width: 100px;
+    height: 31px;
     border: none;
     background-color: rgb(147, 113, 201);
-    /* this is a cheesy fix to align the button, I'm not sure why the 8px padding I added to 
-    the children of .subheader-content works differently for buttons */
-    margin-left: 8px;
     color: white;
 }
 
@@ -139,13 +140,6 @@ directly below we're enlarging the font-size of the h2 element */
     background-color: gray;
     justify-content: center;
     align-items: center;
-}
-
-/* I'm happy with the .subheader container now, so we move on to the .info container. 
-obviously the .info container has to be flex */
-.info {
-    display: flex;
-    flex-direction: column;
 }
 
 /* The subheader in .info needs to be centered */
@@ -166,7 +160,6 @@ obviously the .info container has to be flex */
 we'll also want to make each .card a flex container */
 .card {
     height: 200px;
-    width: 100px;
     flex: 1;
     padding: 8px;
     display: flex;
@@ -196,19 +189,12 @@ we'll also want to make each .card a flex container */
     text-align: center;
 }
 
-/* the .info container looks good, now I'll move onto the .quote 
-note to self: in the image all the direct children of .content appear to have equal height 
-I may have to adjust that in hindsight but for now I'll ignore it */
-
 /* The first thing I notice is that the quote box has a lot of height so I'll add that directly */
 .quote {
-    height: 300px;
     /* I want to manipulate the quote and author separately so we'll make .quote a flex container */
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
     background-color: rgba(25, 0, 66, 0.192);
 }
 
@@ -224,15 +210,46 @@ which I want to keep so the colour of the .quote box always spans the screen hor
 }
 
 /* Next I'll style the fonts and alignment  */
+.quote-text,
+.quote-author {
+    /* add a grey colour since it appears more grey to my eyes in the given image */
+    color: rgb(22, 22, 22);
+}
+
 .quote-text {
     font-style: italic;
     font-size: 24px;
-    /* add a grey colour since it appears more grey to my eyes in the given image */
-    color: rgb(43, 43, 43);
-    /* for the same reason I'll decrease the width of the .quote-text text */
 }
 
 .quote-author {
     margin-left: auto;
     font-weight: bold;
+}
+
+/* Finally style the .sign-up container 
+We'll begin by placing the text and button inside a flex container and style it  */
+.sign-up {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sign-up-box {
+    flex: 1;
+    background-color: rgb(147, 113, 201);
+    display: flex;
+    padding-inline: 48px;
+    padding-block: 32px;
+    border-radius: 10px;
+    gap: 48px;
+    color: white;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* we need each of the two buttons on the page to share dimensions */
+.sign-up-box button {
+    flex-shrink: 0;
+    /* and add a white border */
+    border: 2px solid white;
 }
