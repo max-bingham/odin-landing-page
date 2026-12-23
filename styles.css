@@ -42,6 +42,16 @@ body {
     justify-content: space-between;
 }
 
+/* Quick fix to align .header .logo text with .subheader-content */
+.header .logo {
+    padding-inline: 8px;
+}
+
+/* A declaration to resize the header logo text */
+.logo h1 {
+    font-size: 24px;
+}
+
 .content {
     flex: 1;
     overflow-y: auto;
@@ -58,7 +68,7 @@ body {
     list-style-type: none;
     margin: 0;
     display: flex;
-    gap: 8px;
+    gap: 24px;
     padding-inline-start: 0;
     align-items: center;
 }
@@ -83,6 +93,146 @@ body {
     background-color: white;
 }
 
+/* Here we'll work on styling the content of the .subheader container 
+Firstly we'll organise the .subheader-content and .subheader-image containers */
+.subheader {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Give attribute flex: 1; to the content and image so they take up equal space */
+.subheader-content,
+.subheader-image {
+    flex: 1;
+}
+
+/* Trying to pad out all the children and subchildren of the content and image boxes */
+.subheader-content > *,
+.subheader-image > * {
+    padding: 8px;
+}
+
+/* Now style the content and image containers independently 
+starting with the content 
+directly below we're enlarging the font-size of the h2 element */
+.subheader-content h2 {
+    width: 250px;
+    font-size: 32px;
+}
+
+/* Now style up the buttons for aesthetics */
+.subheader-content button {
+    border-radius: 8px;
+    width: 100px;
+    border: none;
+    background-color: rgb(147, 113, 201);
+    /* this is a cheesy fix to align the button, I'm not sure why the 8px padding I added to 
+    the children of .subheader-content works differently for buttons */
+    margin-left: 8px;
+    color: white;
+}
+
+/* I'm not going to use any actual images, but I'll now style up the .subheader-image to match the example image */
+.subheader-image {
+    display: flex;
+    background-color: gray;
+    justify-content: center;
+    align-items: center;
+}
+
+/* I'm happy with the .subheader container now, so we move on to the .info container. 
+obviously the .info container has to be flex */
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+/* The subheader in .info needs to be centered */
+.info h2 {
+    text-align: center;
+    /* this margin is for aesthetics and to more closely match the image given */
+    margin: 16px 0;
+}
+
+/* The cards should be inline so make .cards flex */
+.cards {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+}
+
+/* give the cards a specific dimension and some padding 
+we'll also want to make each .card a flex container */
+.card {
+    height: 200px;
+    width: 100px;
+    flex: 1;
+    padding: 8px;
+    display: flex;
+    /* its children are an image and a description layered vertically */
+    flex-direction: column;
+    align-items: center;
+}
+
+/* in absence of actual images, we'll give .card-image containers some dimension and style*/
+.card-image {
+    height: 120px;
+    width: 120px;
+    /* border colour should match the buttons */
+    border: 4px solid rgb(147, 113, 201);
+    border-radius: 8px;
+    /* use flex-shrink to force the .card-image containers to keep their dimensions */
+    flex-shrink: 0;
+    /* I don't want the image .card-image and .card-text boxes touching, so I use a margin */
+    margin-bottom: 4px;
+}
+
+/* the .card-text isn't meant to have a width larger than the .card-image container border, let's fix that */
+.card-text {
+    width: 120px;
+    padding: 2px;
+    flex: 1;
+    text-align: center;
+}
+
+/* the .info container looks good, now I'll move onto the .quote 
+note to self: in the image all the direct children of .content appear to have equal height 
+I may have to adjust that in hindsight but for now I'll ignore it */
+
+/* The first thing I notice is that the quote box has a lot of height so I'll add that directly */
 .quote {
+    height: 300px;
+    /* I want to manipulate the quote and author separately so we'll make .quote a flex container */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
     background-color: rgba(25, 0, 66, 0.192);
+}
+
+/* While styling the .quote container, it felt like a good idea to introduce another box to include 
+all the text (quote and author) that exists within the .quote container that spans the whole screen 
+which I want to keep so the colour of the .quote box always spans the screen horiztonally. */
+
+.quote-box {
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Next I'll style the fonts and alignment  */
+.quote-text {
+    font-style: italic;
+    font-size: 24px;
+    /* add a grey colour since it appears more grey to my eyes in the given image */
+    color: rgb(43, 43, 43);
+    /* for the same reason I'll decrease the width of the .quote-text text */
+}
+
+.quote-author {
+    margin-left: auto;
+    font-weight: bold;
 }
